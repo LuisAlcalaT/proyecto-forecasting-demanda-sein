@@ -1,0 +1,236 @@
+{
+  "seleccionado_en_validacion": "LightGBM",
+  "config_lightgbm": {
+    "target": "nivel",
+    "num_leaves": 63
+  },
+  "escala_MASE_MW": 168.17584211210868,
+  "validacion": {
+    "LightGBM": {
+      "MAE": 92.1636,
+      "RMSE": 137.4163,
+      "MASE": 0.548,
+      "WAPE_%": 1.3062,
+      "Sesgo_MW": 13.6938
+    },
+    "LightGBM_sinOficial": {
+      "MAE": 96.8951,
+      "RMSE": 143.4126,
+      "MASE": 0.5762,
+      "WAPE_%": 1.3732,
+      "Sesgo_MW": 17.1024
+    },
+    "SARIMAX": {
+      "MAE": 105.9352,
+      "RMSE": 158.9387,
+      "MASE": 0.6299,
+      "WAPE_%": 1.5014,
+      "Sesgo_MW": 10.894
+    },
+    "COES_ProgDiaria": {
+      "MAE": 107.0667,
+      "RMSE": 150.8375,
+      "MASE": 0.6366,
+      "WAPE_%": 1.5174,
+      "Sesgo_MW": -5.3375
+    },
+    "SeasonalNaive7": {
+      "MAE": 187.9744,
+      "RMSE": 281.4081,
+      "MASE": 1.1177,
+      "WAPE_%": 2.6641,
+      "Sesgo_MW": -0.3698
+    },
+    "Naive_dia_previo": {
+      "MAE": 259.2165,
+      "RMSE": 389.9229,
+      "MASE": 1.5413,
+      "WAPE_%": 3.6738,
+      "Sesgo_MW": 0.669
+    }
+  },
+  "test": {
+    "LightGBM": {
+      "MAE": 98.5372,
+      "RMSE": 127.9944,
+      "MASE": 0.5859,
+      "WAPE_%": 1.318,
+      "Sesgo_MW": 21.5196
+    },
+    "LightGBM_sinOficial": {
+      "MAE": 106.8473,
+      "RMSE": 139.6328,
+      "MASE": 0.6353,
+      "WAPE_%": 1.4292,
+      "Sesgo_MW": 28.6133
+    },
+    "SARIMAX": {
+      "MAE": 108.1729,
+      "RMSE": 144.0843,
+      "MASE": 0.6432,
+      "WAPE_%": 1.4469,
+      "Sesgo_MW": 28.2356
+    },
+    "COES_ProgDiaria": {
+      "MAE": 110.7609,
+      "RMSE": 143.6748,
+      "MASE": 0.6586,
+      "WAPE_%": 1.4816,
+      "Sesgo_MW": -22.822
+    },
+    "COES_ProgSemanal_ref": {
+      "MAE": 148.5338,
+      "RMSE": 187.3669,
+      "MASE": 0.8832,
+      "WAPE_%": 1.9868,
+      "Sesgo_MW": -32.2676
+    },
+    "SeasonalNaive7": {
+      "MAE": 175.5373,
+      "RMSE": 260.652,
+      "MASE": 1.0438,
+      "WAPE_%": 2.348,
+      "Sesgo_MW": 16.1265
+    },
+    "Naive_dia_previo": {
+      "MAE": 275.499,
+      "RMSE": 423.9178,
+      "MASE": 1.6382,
+      "WAPE_%": 3.6851,
+      "Sesgo_MW": 2.0298
+    }
+  },
+  "probabilistico_test": {
+    "SN7 + cuantiles empíricos": {
+      "pinball_10": 44.8725,
+      "pinball_25": 72.4709,
+      "pinball_50": 87.6136,
+      "pinball_75": 72.9461,
+      "pinball_90": 45.5409,
+      "CRPS_proxy": 129.3776,
+      "cobertura_80": 0.7899,
+      "ancho_80_MW": 502.2225
+    },
+    "LightGBM cuantílico": {
+      "pinball_10": 23.8654,
+      "pinball_25": 39.9227,
+      "pinball_50": 48.2643,
+      "pinball_75": 40.1761,
+      "pinball_90": 25.4971,
+      "CRPS_proxy": 71.0903,
+      "cobertura_80": 0.6376,
+      "ancho_80_MW": 230.3817
+    },
+    "LightGBM cuantílico + CQR(val)": {
+      "pinball_10": 23.971,
+      "pinball_25": 39.9227,
+      "pinball_50": 48.2643,
+      "pinball_75": 40.1761,
+      "pinball_90": 21.9561,
+      "CRPS_proxy": 69.7161,
+      "cobertura_80": 0.7958,
+      "ancho_80_MW": 317.7285
+    },
+    "SARIMAX gaussiano (solo intervalo)": {
+      "pinball_10": null,
+      "pinball_25": null,
+      "pinball_50": null,
+      "pinball_75": null,
+      "pinball_90": null,
+      "CRPS_proxy": null,
+      "cobertura_80": 0.8283,
+      "ancho_80_MW": 358.446
+    }
+  },
+  "margen_CQR_MW": 43.6734053430511,
+  "diebold_mariano": [
+    {
+      "comparación": "LightGBM vs COES_ProgDiaria",
+      "n_dias": 334,
+      "diferencia_media": -12.223681192735505,
+      "DM": -3.4009064535940356,
+      "p_valor": 0.0006716280715113321,
+      "lag_NW": 7
+    },
+    {
+      "comparación": "LightGBM vs SeasonalNaive7",
+      "n_dias": 334,
+      "diferencia_media": -77.00007221880837,
+      "DM": -7.3372901765044025,
+      "p_valor": 2.1804780203638074e-13,
+      "lag_NW": 7
+    },
+    {
+      "comparación": "LightGBM vs SARIMAX",
+      "n_dias": 334,
+      "diferencia_media": -9.635699702314529,
+      "DM": -2.4146437944903227,
+      "p_valor": 0.01575060455590127,
+      "lag_NW": 7
+    }
+  ],
+  "pico_diario": {
+    "LightGBM": {
+      "MAE_pico_MW": 129.565,
+      "sesgo_pico_MW": 93.331
+    },
+    "COES": {
+      "MAE_pico_MW": 106.849,
+      "sesgo_pico_MW": 6.615
+    },
+    "SN7": {
+      "MAE_pico_MW": 167.32,
+      "sesgo_pico_MW": 19.016
+    }
+  },
+  "negocio": {
+    "SeasonalNaive7": {
+      "MAE_MW": 175.537,
+      "desvio_MWh_dia": 4212.895,
+      "desvio_GWh_anual": 1537.707,
+      "ahorro_vs_COES_GWh_anual": -567.441
+    },
+    "SARIMAX": {
+      "MAE_MW": 108.173,
+      "desvio_MWh_dia": 2596.15,
+      "desvio_GWh_anual": 947.595,
+      "ahorro_vs_COES_GWh_anual": 22.671
+    },
+    "COES_ProgDiaria": {
+      "MAE_MW": 110.761,
+      "desvio_MWh_dia": 2658.262,
+      "desvio_GWh_anual": 970.265,
+      "ahorro_vs_COES_GWh_anual": 0.0
+    },
+    "LightGBM": {
+      "MAE_MW": 98.537,
+      "desvio_MWh_dia": 2364.893,
+      "desvio_GWh_anual": 863.186,
+      "ahorro_vs_COES_GWh_anual": 107.079
+    }
+  },
+  "monitoreo": {
+    "real": {
+      "MAE_incremento": 0.0691551207233092,
+      "alerta_MAE": false,
+      "cobertura_80": 0.7958458083832335,
+      "alerta_cobertura": false,
+      "PSI": 1.287466645940176,
+      "alerta_PSI": true
+    },
+    "simulado": {
+      "MAE_incremento": 14.592193754934897,
+      "alerta_MAE": true,
+      "cobertura_80": 0.00022893772893772894,
+      "alerta_cobertura": true,
+      "PSI": 11.886893066788211,
+      "alerta_PSI": true
+    }
+  },
+  "tiempos_s": {
+    "LightGBM_fit_predict_test_s": 33.45647096633911,
+    "SARIMAX_test_s": 79.16511535644531,
+    "bloque_total_s": 143.65035390853882,
+    "LightGBM_cuantilico_s": 149.18889093399048
+  }
+}

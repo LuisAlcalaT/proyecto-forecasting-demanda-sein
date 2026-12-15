@@ -1,0 +1,74 @@
+{
+  "residuos": [
+    {
+      "test": "Ljung–Box lag 48",
+      "estadístico": 104047.73724656095,
+      "p_valor": 0.0
+    },
+    {
+      "test": "Ljung–Box lag 336",
+      "estadístico": 134189.52008491757,
+      "p_valor": 0.0
+    },
+    {
+      "test": "Jarque–Bera",
+      "estadístico": 2634.7235794849403,
+      "p_valor": 0.0
+    },
+    {
+      "test": "ARCH LM 48",
+      "estadístico": 8465.993843174474,
+      "p_valor": 0.0
+    }
+  ],
+  "estacionariedad": [
+    {
+      "serie": "nivel",
+      "ADF_estad": -2.8414240400971367,
+      "ADF_p": 0.052595921060513987,
+      "KPSS_estad": 2.290173004503771,
+      "KPSS_p": 0.01,
+      "aviso_KPSS": "The test statistic is outside of the range of p-values avail; kpss currently returns a plain tuple whose length and layout"
+    },
+    {
+      "serie": "diferencia semanal",
+      "ADF_estad": -7.165162104033778,
+      "ADF_p": 2.8991463206110215e-10,
+      "KPSS_estad": 0.020835022929707136,
+      "KPSS_p": 0.1,
+      "aviso_KPSS": "The test statistic is outside of the range of p-values avail; kpss currently returns a plain tuple whose length and layout"
+    }
+  ],
+  "split_contraste": [
+    {
+      "split": "aleatorio 80/20",
+      "MAE_MW": 65.06271481529681
+    },
+    {
+      "split": "temporal (validación)",
+      "MAE_MW": 94.46229078983566
+    }
+  ],
+  "auditoria": {
+    "filas": 68640,
+    "columnas": 3,
+    "inicio": "2023-01-01 00:00:00",
+    "fin": "2026-11-30 23:30:00",
+    "frecuencia_modal": "0 days 00:30:00",
+    "intervalos_faltantes": 0,
+    "duplicados": 0,
+    "nulos": {
+      "ejecutado": 0,
+      "prog_diaria": 0,
+      "prog_semanal": 0
+    },
+    "dias_completos": 1430,
+    "target_media_MW": 7047.6420523860725,
+    "target_std_MW": 653.521492514926,
+    "target_min_MW": 4427.67048,
+    "target_max_MW": 9022.33165,
+    "target_cv": 0.09272909827956821,
+    "momento_min": "2025-08-26 01:30:00",
+    "momento_max": "2026-11-24 14:30:00"
+  }
+}

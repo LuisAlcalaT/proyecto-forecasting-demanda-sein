@@ -1,0 +1,14 @@
+# Versiones con las que se ejecutó el run sein_demanda-20261215T014136Z (Python 3.13, CPU)
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+statsmodels>=0.14
+lightgbm>=4.3
+scikit-learn>=1.4
+matplotlib>=3.8
+openpyxl>=3.1
+pyyaml>=6.0
+jupyterlab>=4.0
+nbclient>=0.10
+nbformat>=5.9
+pytest>=8.0

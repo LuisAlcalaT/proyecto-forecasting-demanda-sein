@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "name": "SEIN day-ahead half-hourly load forecasting (COES)",
+  "business_question": "¿Cuánta demanda (MW) tendrá el SEIN en cada media hora del día siguiente, y con qué margen de incertidumbre, para programar el despacho y dimensionar la reserva?",
+  "data": {
+    "file": "data/DemandaCOES.xlsx",
+    "source": "COES - Portal de información, Demanda del SEIN (exportación manual)",
+    "resolution": "30 minutos, rotulado por fin de intervalo; se reindexa por inicio de intervalo",
+    "target": "EJECUTADO (MW)"
+  },
+  "protocol": {
+    "forecast_origin": "fin del día d-1 (último intervalo observado 23:30-24:00)",
+    "horizon": "48 medias horas del día d (estrategia directa day-ahead, sin recursión)",
+    "split": {
+      "train": "2023-01-01 a 2025-06-30",
+      "validation": "2025-07-01 a 2025-12-31 (selección de modelo, hiperparámetros y calibración conformal)",
+      "test": "2026-01-01 a 2026-11-30 (evaluación final, consultado una sola vez)"
+    },
+    "walk_forward": "ventana expansiva; LightGBM re-entrenado al inicio de cada mes; SARIMAX con parámetros congelados y estado filtrado día a día",
+    "observed_test_updates": "true, solo días anteriores al día pronosticado",
+    "model_selection": "menor MASE en validación entre candidatos entrenables",
+    "seed": 42
+  },
+  "covariates": {
+    "future_known": [
+      "calendario del día objetivo",
+      "feriados nacionales Perú",
+      "vísperas y post-feriados",
+      "24 y 31 de diciembre",
+      "PROG. DIARIA COES del día objetivo"
+    ],
+    "observed_not_oracle": [
+      "demanda ejecutada hasta el origen (rezagos 1",
+      2,
+      "7 y 14 días; estadísticos de 7 días)"
+    ],
+    "excluded": [
+      "demanda ejecutada del día objetivo",
+      "PROG. SEMANAL como feature",
+      "ventanas centradas"
+    ]
+  },
+  "candidates": {
+    "level_0": [
+      "Naive día previo",
+      "SeasonalNaive7"
+    ],
+    "level_1": [
+      "SARIMAX(1",
+      0,
+      "1)(0",
+      1,
+      "1)7 por media hora con regresores de feriado"
+    ],
+    "level_2": [
+      "LightGBM global con programa oficial",
+      "LightGBM sin programa oficial (ablación)",
+      "LightGBM cuantílico P10-P90"
+    ],
+    "reference": [
+      "PROG. DIARIA COES",
+      "PROG. SEMANAL COES (otro horizonte",
+      "solo referencia)"
+    ],
+    "not_executed": [
+      "LSTM/GRU (en el curso no superó al naive en carga eléctrica)",
+      "N-BEATS/TFT"
+    ]
+  },
+  "metrics": {
+    "point": [
+      "MAE",
+      "RMSE",
+      "MASE (escala seasonal naive 336 en train)",
+      "WAPE",
+      "sesgo = real - predicción"
+    ],
+    "probabilistic": [
+      "pinball P10/P25/P50/P75/P90",
+      "CRPS_proxy = 2 x media pinball",
+      "cobertura_80",
+      "ancho_80"
+    ]
+  },
+  "limitations": [
+    "el programa diario oficial se usa como disponible ex-ante; no se reconstruyen sus versiones de publicación",
+    "el origen al fin del día d-1 es más favorable que el horario real de elaboración del programa diario",
+    "no se incluyen días no laborables del sector público ni variables climáticas",
+    "once meses de test y una semilla no constituyen un ranking confirmatorio",
+    "no se estiman costos reales de desvío ni una política de despacho"
+  ]
+}
